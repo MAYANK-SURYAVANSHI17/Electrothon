@@ -11,20 +11,20 @@
   align-items: center;
   justify-content: space-between;
   padding: clamp(22px, 4vh, 52px) 0 clamp(14px, 2.5vh, 32px);
-  background: #171a3b;
-  color: #fdf5f4;
+  background: #4e3b63;
+  color: #fff7f6;
   overflow: hidden;
   isolation: isolate;
   user-select: none;
 }
 
-/* Crisp Twilight Mt. Fuji, Torii Lantern & Cherry Blossom Backdrop */
+/* Dusk Mt. Fuji Lake, Twin Torii Gates & Cherry Blossom Backdrop */
 .byobuBg {
   position: absolute;
   inset: -2%;
   z-index: 0;
   pointer-events: none;
-  background-color: #171a3b;
+  background-color: #4e3b63;
   background-position: 50% 48%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -44,11 +44,11 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(16, 20, 48, 0.36) 0%, rgba(16, 20, 48, 0.12) 18%, rgba(16, 20, 48, 0) 34%),
-    linear-gradient(180deg, rgba(14, 12, 26, 0) 76%, rgba(14, 12, 26, 0.42) 100%);
+    linear-gradient(180deg, rgba(44, 34, 68, 0.36) 0%, rgba(44, 34, 68, 0.14) 18%, rgba(44, 34, 68, 0) 34%),
+    linear-gradient(180deg, rgba(32, 22, 46, 0) 76%, rgba(32, 22, 46, 0.38) 100%);
 }
 
-/* Subtle Dusk Rose-Lavender Valley Mist */
+/* Subtle Dusk Rose-Lavender Lakeside Mist */
 .mistLayer {
   position: absolute;
   left: -12%;
@@ -57,10 +57,10 @@
   height: 36%;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.28;
+  opacity: 0.26;
   background:
-    radial-gradient(ellipse 55% 60% at 28% 65%, rgba(154, 106, 138, 0.34), rgba(154, 106, 138, 0) 72%),
-    radial-gradient(ellipse 62% 55% at 74% 70%, rgba(218, 146, 174, 0.24), rgba(218, 146, 174, 0) 74%);
+    radial-gradient(ellipse 55% 60% at 28% 65%, rgba(196, 134, 166, 0.30), rgba(196, 134, 166, 0) 72%),
+    radial-gradient(ellipse 62% 55% at 74% 70%, rgba(232, 168, 192, 0.24), rgba(232, 168, 192, 0) 74%);
   filter: blur(34px);
   animation: mistDrift 22s ease-in-out infinite alternate;
   will-change: transform;
@@ -87,10 +87,10 @@
   width: var(--petal-size);
   height: calc(var(--petal-size) * 1.28);
   border-radius: 100% 0 100% 0;
-  background: linear-gradient(145deg, #ffeaf0 0%, #f09bb4 55%, #cf6282 100%);
+  background: linear-gradient(145deg, #fff0f5 0%, #f49eb8 55%, #d4668a 100%);
   box-shadow:
-    0 2px 6px rgba(64, 24, 38, 0.24),
-    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    0 2px 6px rgba(56, 22, 42, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72);
   opacity: 0;
   animation: sakuraFall var(--petal-duration) ease-in-out var(--petal-delay) infinite;
   will-change: transform, opacity;
@@ -136,8 +136,8 @@
   font-size: clamp(11px, 1.1vw, 13px);
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #ffcad8;
-  text-shadow: 0 2px 12px rgba(12, 10, 28, 0.85);
+  color: #ffd2df;
+  text-shadow: 0 2px 12px rgba(22, 16, 42, 0.88);
 }
 
 .title {
@@ -148,22 +148,22 @@
   line-height: 1.08;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #fdf5f4;
+  color: #fff7f6;
   text-shadow:
-    0 3px 22px rgba(14, 12, 34, 0.85),
-    0 0 28px rgba(240, 140, 166, 0.18);
+    0 3px 22px rgba(20, 14, 40, 0.88),
+    0 0 28px rgba(244, 152, 178, 0.22);
 }
 
 .subtitle {
-  margin: 0 auto;
+  margin: clamp(8px, 1.2vh, 12px) auto 0;
   max-width: min(64ch, 90vw);
   font-family: var(--font-geist-sans), sans-serif;
   font-size: clamp(0.82rem, 1.15vw, 0.98rem);
   font-weight: 500;
   line-height: 1.5;
-  color: #e6dce8;
+  color: #f3e4ee;
   opacity: 0.96;
-  text-shadow: 0 2px 14px rgba(12, 10, 28, 0.88);
+  text-shadow: 0 2px 14px rgba(18, 12, 34, 0.88);
 }
 
 .viewport {
