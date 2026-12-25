@@ -6,7 +6,7 @@ import { norwester, orewa } from "@/app/fonts";
 import { assetPath } from "@/lib/assetPath";
 import styles from "./OrganizersCarousel.module.css";
 
-export const TEAM_MEMBERS = [
+export const THIRD_YEAR_MEMBERS = [
   { name: "Abhinav Mishra", tag: "ORGANIZER", image: "/images/team/third_year/Abhinav Mishra.webp", focusX: 0.5, focusY: 0.25, zoom: 1.0 },
   { name: "Aditya Kumar", tag: "ORGANIZER", image: "/images/team/third_year/Aditya Kumar.webp", focusX: 0.45, focusY: 0.15, zoom: 1.0 },
   { name: "Archita Agrawal", tag: "ORGANIZER", image: "/images/team/third_year/Archita Agrawal.webp", focusX: 0.5, focusY: 0.2, zoom: 1.0 },
@@ -32,6 +32,9 @@ export const TEAM_MEMBERS = [
   { name: "Yash Verma", tag: "ORGANIZER", image: "/images/team/third_year/Yash Verma.webp", focusX: 0.5, focusY: 0.92, zoom: 1.45 },
   { name: "Harsh Verma", tag: "ORGANIZER", image: "/images/team/third_year/harsh-verma.webp", focusX: 0.5, focusY: 0.72, zoom: 1.35 },
   { name: "Shreya", tag: "ORGANIZER", image: "/images/team/third_year/shreya.webp", focusX: 0.5, focusY: 0.05, zoom: 1.0 },
+];
+
+export const SECOND_YEAR_MEMBERS = [
   { name: "Aditya Kumar", tag: "ORGANIZER", image: "/images/team/second_year/Aditya Kumar.webp", focusX: 0.5, focusY: 0.2, zoom: 1.0 },
   { name: "Ajay Vyas", tag: "ORGANIZER", image: "/images/team/second_year/Ajay Vyas.webp", focusX: 0.5, focusY: 0.25, zoom: 1.0 },
   { name: "Ananya Rana", tag: "ORGANIZER", image: "/images/team/second_year/Ananya Rana.webp", focusX: 0.5, focusY: 0.48, zoom: 1.25 },
@@ -57,6 +60,9 @@ export const TEAM_MEMBERS = [
   { name: "Vansh Thakur", tag: "ORGANIZER", image: "/images/team/second_year/Vansh Thakur.webp", focusX: 0.5, focusY: 0.54, zoom: 1.2 },
 ];
 
+// Ordered explicitly so 3rd Year plays first (indices 0..24), followed sequentially by 2nd Year (indices 25..47)
+export const TEAM_MEMBERS = [...THIRD_YEAR_MEMBERS, ...SECOND_YEAR_MEMBERS];
+
 function createSeededRandom(seed) {
   let state = seed >>> 0;
   return () => {
@@ -67,14 +73,14 @@ function createSeededRandom(seed) {
   };
 }
 
-// Spawn anchors sampled from actual twilight sakura branches (left%, top%, driftVw)
+// Spawn anchors sampled from the left & right cherry blossom canopies in dojo-sakura-bg.webp
 const PETAL_SPAWNS = [
-  [24.2, 0.1, 13.8],  [12.1, 34.6, 8.7],  [16.4, 1.3, 9.9],   [36.8, 11.1, 8.3],
-  [36.3, 1.9, 16.4],  [10.0, 17.0, 11.9], [35.7, 0.9, 12.8],  [17.7, 24.8, 13.0],
-  [11.5, 10.3, 8.7],  [23.8, 13.6, 17.5], [13.4, 39.0, 11.0], [21.2, 7.1, 9.7],
-  [23.9, 0.8, 16.0],  [21.4, 28.4, 8.2],  [68.6, 5.9, -16.5], [92.8, 11.1, -8.5],
-  [85.2, 15.3, -10.0],[89.3, 6.2, -11.1], [86.9, 9.7, -12.2], [86.3, 19.9, -14.5],
-  [89.0, 16.3, -14.0],[85.8, 17.3, -13.8],[86.2, 25.7, -15.2],[96.4, 2.0, -13.9],
+  [8.5, 12.0, 12.8],  [16.8, 18.1, 14.2], [5.5, 19.5, 9.6],   [21.2, 25.9, 13.4],
+  [19.7, 33.7, 15.2], [11.5, 29.0, 11.4], [25.6, 42.8, 13.0], [15.4, 44.1, 10.6],
+  [25.6, 48.0, 12.4], [17.6, 46.7, 9.2],  [23.4, 51.9, 11.8], [19.0, 54.4, 9.8],
+  [96.2, 18.7, -13.2],[79.5, 25.2, -11.4],[88.5, 22.5, -14.8],[85.3, 30.4, -12.0],
+  [74.4, 31.7, -13.6],[77.3, 35.6, -15.2],[81.7, 39.4, -12.4],[92.6, 40.7, -11.8],
+  [75.8, 39.4, -13.9],[80.2, 51.1, -10.5],[72.9, 52.4, -12.6],[85.3, 53.7, -14.1],
 ];
 
 const BG_IMG_ASPECT = 1920 / 1080;
@@ -107,14 +113,23 @@ function syncPetalSpawns(sectionEl, layerEl) {
     const leftPct = (px / W) * 100;
     const topPct = (py / H) * 100;
     const el = children[i];
-    if (leftPct < -10 || leftPct > 110 || topPct < -4 || topPct > 86) {
+    if ((leftPct < -10 || leftPct > 110 || topPct < -4 || topPct > 86) && (W >= 900 || i % 3 !== 0)) {
       el.style.display = "none";
       continue;
     }
+    const clampedLeft =
+      W < 900
+        ? leftPct < 0
+          ? 4 + ((i * 5.3) % 18)
+          : leftPct > 100
+          ? 78 + ((i * 5.7) % 18)
+          : leftPct
+        : leftPct;
+    const clampedTop = W < 900 ? Math.max(8, Math.min(44, topPct)) : topPct;
     el.style.display = "";
-    el.style.left = `${leftPct.toFixed(2)}%`;
-    el.style.top = `${topPct.toFixed(2)}%`;
-    el.style.setProperty("--petal-fall", `${Math.max(38, 104 - topPct).toFixed(1)}vh`);
+    el.style.left = `${clampedLeft.toFixed(2)}%`;
+    el.style.top = `${clampedTop.toFixed(2)}%`;
+    el.style.setProperty("--petal-fall", `${Math.max(38, 104 - clampedTop).toFixed(1)}vh`);
     const scaleX = W < 768 ? 0.65 : 1;
     el.style.setProperty("--petal-drift", `${(driftVw * scaleX).toFixed(1)}vw`);
   }
@@ -182,10 +197,10 @@ const FRAGMENT_SHADER = `
     float dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
     float cornerMask = 1.0 - smoothstep(-0.008, 0.008, dist);
 
-    float fogFactor = smoothstep(0.95, 4.80, vCenterDist);
-    vec3 fogColor = vec3(0.22, 0.18, 0.32);
-    vec3 blendedRgb = mix(tex.rgb, fogColor, fogFactor * 0.28);
-    float alpha = cornerMask * smoothstep(5.45, 4.75, vCenterDist);
+    float fogFactor = smoothstep(1.00, 5.00, vCenterDist);
+    vec3 fogColor = vec3(0.56, 0.42, 0.51);
+    vec3 blendedRgb = mix(tex.rgb, fogColor, fogFactor * 0.24);
+    float alpha = cornerMask * smoothstep(5.75, 4.95, vCenterDist);
 
     if (alpha < 0.004) discard;
     gl_FragColor = vec4(blendedRgb, alpha);
@@ -209,9 +224,9 @@ function createOrganizerCardTexture(member, imageEl, orewaFamily, maxAnisotropy 
   const g = canvas.getContext("2d");
 
   const baseGrad = g.createLinearGradient(0, 0, 0, h);
-  baseGrad.addColorStop(0, "#231d42");
-  baseGrad.addColorStop(0.55, "#2f254f");
-  baseGrad.addColorStop(1, "#16112b");
+  baseGrad.addColorStop(0, "#31294f");
+  baseGrad.addColorStop(0.55, "#4c3863");
+  baseGrad.addColorStop(1, "#211a36");
   g.fillStyle = baseGrad;
   g.fillRect(0, 0, w, h);
 
@@ -455,7 +470,7 @@ export default function OrganizersCarousel({
       let bestDist = Infinity;
       for (let i = 0; i < N; i++) {
         const s = wrapSigned(i - currentOffset, N);
-        if (Math.abs(s) > 5.2) continue;
+        if (Math.abs(s) > 5.6) continue;
         const u2 = s * s;
         const dz = DIST0 * (1.0 + (0.24 * u2) / (1.0 + 0.10 * u2));
         const xW = s * pitch * (1.0 + (0.095 * u2) / (1.0 + 0.065 * u2));
@@ -544,9 +559,9 @@ export default function OrganizersCarousel({
       const worldVisibleH = 2.0 * DIST0 * TAN_HALF_FOV;
       const worldVisibleW = camera.aspect * worldVisibleH;
       const widthShare =
-        camera.aspect < 0.78 ? 0.68 : camera.aspect < 1.15 ? 0.48 : 0.44;
+        camera.aspect < 0.78 ? 0.62 : camera.aspect < 1.15 ? 0.44 : 0.40;
       const heightShare =
-        camera.aspect < 0.78 ? 0.80 : camera.aspect < 1.15 ? 0.76 : 0.80;
+        camera.aspect < 0.78 ? 0.71 : camera.aspect < 1.15 ? 0.69 : 0.71;
       const maxCardW = Math.min(worldVisibleW * widthShare, worldVisibleH * heightShare * 0.6);
       cardH = Math.min(worldVisibleH * heightShare, maxCardW / 0.585);
       cardW = cardH * 0.59;
@@ -592,7 +607,8 @@ export default function OrganizersCarousel({
         } else {
           velocity = 0;
           if (!motionQuery.matches && !isHovered && now >= pauseUntil) {
-            currentOffset -= 0.36 * dt;
+            // Positive drift moves forward from index 0 (3rd year) through 2nd year sequentially
+            currentOffset += 0.36 * dt;
           }
         }
       }
@@ -600,10 +616,10 @@ export default function OrganizersCarousel({
       cards.forEach((c, i) => {
         const s = wrapSigned(i - currentOffset, N);
         const absS = Math.abs(s);
-        c.mesh.visible = absS <= 5.5;
+        c.mesh.visible = absS <= 5.8;
         c.mesh.renderOrder = Math.round((10 - absS) * 10);
         c.uniforms.uSlotOffset.value = s;
-        c.uniforms.uActiveLift.value = absS < 0.35 ? 0.06 * (1 - absS / 0.35) : 0;
+        c.uniforms.uActiveLift.value = absS < 0.35 ? 0.055 * (1 - absS / 0.35) : 0;
       });
 
       renderer.render(scene, camera);
