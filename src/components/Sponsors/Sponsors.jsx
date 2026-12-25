@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./Sponsors.module.css";
 
-const BG_IMAGE = "/images/Sponsors/bg3.jpeg";
-const PLANK_IMAGE = "/images/Sponsors/wooden.png";
+const BG_IMAGE = "/images/Sponsors/sponsors-new-bg.png";
+const PLANK_IMAGE = "/images/Sponsors/plank.png";
 
 // Each sponsor is one box: name, logo, url, alt, scale.
 // Sponsors inside /* ... */ are hidden. To show one, delete its /* and */
